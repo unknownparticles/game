@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1524" />
+  <title>猜瓶子位置 · 小游戏中心</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bottle-game">
+  <main class="game-shell">
+    <header class="game-header">
+      <a class="btn back-home" href="../../index.html">← 小游戏中心</a>
+      <h1>猜瓶子位置</h1>
+      <p>推理不同颜色瓶子的隐藏顺序。每轮只提示放对了几个位置。</p>
+    </header>
+
+    <section class="panel game-settings" aria-label="游戏设置">
+      <div class="mode-picker" role="group" aria-label="游戏模式">
+        <button class="btn" id="free-mode" type="button" aria-pressed="true">自由模式</button>
+        <button class="btn" id="challenge-mode" type="button" aria-pressed="false">闯关模式</button>
+      </div>
+      <div class="round-settings">
+        <label class="count-picker" id="count-picker" for="bottle-count">瓶子数量
+          <select id="bottle-count">
+            <option value="3">3 个</option>
+            <option value="4" selected>4 个</option>
+            <option value="5">5 个</option>
+            <option value="6">6 个</option>
+            <option value="7">7 个</option>
+            <option value="8">8 个</option>
+          </select>
+        </label>
+        <span id="stage-label" hidden></span>
+        <button class="btn" id="restart" type="button">开新局</button>
+      </div>
+    </section>
+
+    <div class="game-layout">
+      <section class="panel play-panel" aria-labelledby="rack-title">
+        <div class="round-metrics" aria-label="本局进度">
+          <div><span>本局耗时</span><strong id="timer">00:00</strong></div>
+          <div><span>已用轮数</span><strong id="rounds">0</strong></div>
+          <div><span>上轮放对</span><strong id="last-score">—</strong></div>
+        </div>
+
+        <div class="section-heading">
+          <h2 id="rack-title">摆放区</h2>
+          <span id="placement"></span>
+        </div>
+        <div class="bottle-grid rack" id="rack" role="group" aria-label="瓶子位置"></div>
+
+        <div class="section-heading hand-heading">
+          <h2 id="hand-title">手中的瓶子</h2>
+          <button class="btn clear-rack" id="clear" type="button" disabled>清空摆放</button>
+        </div>
+        <div class="bottle-grid hand" id="hand" role="group" aria-labelledby="hand-title"></div>
+        <p class="play-help">先选瓶子再选位置。点选两个已摆放的瓶子可以互换。</p>
+
+        <div class="play-actions">
+          <button class="btn" id="shuffle" type="button">随机摆放</button>
+          <button class="btn submit" id="submit" type="button" disabled>确认摆放</button>
+        </div>
+        <p class="game-feedback" id="feedback" role="status"></p>
+
+        <section class="win-panel" id="win-panel" aria-labelledby="win-title" hidden>
+          <h2 id="win-title">挑战成功</h2>
+          <p id="win-summary"></p>
+          <button class="btn submit" id="next" type="button" aria-describedby="win-summary"></button>
+        </section>
+      </section>
+
+      <aside class="panel history-panel" aria-labelledby="history-title">
+        <div class="section-heading">
+          <h2 id="history-title">猜测记录</h2>
+          <span>最近一轮在上</span>
+        </div>
+        <p class="empty-history" id="empty-history">确认摆放后，可以在这里对照每轮的顺序和结果。</p>
+        <ul class="guess-history" id="history"></ul>
+      </aside>
+    </div>
+  </main>
+  <script src="game.js" defer></script>
+</body>
+</html>

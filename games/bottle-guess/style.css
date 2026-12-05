@@ -1,0 +1,391 @@
+.bottle-game {
+  --lab-bright: #82e9ee;
+  --lab-ink: #0a202a;
+  --lab-muted: #a8b9cf;
+  --lab-line: #294158;
+  background: radial-gradient(ellipse at 22% 0%, #17404b 0%, transparent 42rem), #0b1524;
+}
+
+.bottle-game .game-shell {
+  width: min(70rem, calc(100% - 2rem - var(--safe-left) - var(--safe-right)));
+}
+
+.bottle-game .game-header {
+  margin: 0.5rem 0 1.35rem;
+}
+
+.back-home {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.game-header p {
+  margin: 0.55rem 0 0;
+  color: var(--lab-muted);
+}
+
+.bottle-game .panel {
+  border-color: var(--lab-line);
+  background: #111f31;
+}
+
+.game-settings, .mode-picker, .round-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.game-settings {
+  justify-content: space-between;
+  padding: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.mode-picker {
+  padding: 0.25rem;
+  border-radius: 13px;
+  background: #0c1829;
+}
+
+.bottle-game .btn {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  white-space: normal;
+}
+
+.mode-picker .btn {
+  border-color: transparent;
+  background: transparent;
+  color: var(--lab-muted);
+}
+
+.mode-picker .btn[aria-pressed="true"] {
+  border-color: #386670;
+  background: #1e3946;
+  color: var(--lab-bright);
+  font-weight: 700;
+}
+
+.count-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.count-picker, #stage-label {
+  color: var(--lab-muted);
+  font-size: 0.9rem;
+}
+
+.count-picker select {
+  min-height: 44px;
+  border: 1px solid var(--lab-line);
+  border-radius: 10px;
+  padding: 0 0.5rem;
+  color: var(--text);
+  background: #0c1829;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.game-layout .panel {
+  margin: 0;
+  padding: clamp(0.75rem, 2.3vw, 1.35rem);
+}
+
+.round-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--lab-line);
+  border-radius: 12px;
+  background: #0c1829;
+  margin-bottom: 1.2rem;
+}
+
+.round-metrics div {
+  padding: 0.6rem clamp(0.35rem, 2vw, 1rem);
+}
+
+.round-metrics div + div {
+  border-left: 1px solid var(--lab-line);
+}
+
+.round-metrics span, .section-heading > span {
+  color: var(--lab-muted);
+  font-size: 0.82rem;
+}
+
+.round-metrics strong {
+  display: block;
+  color: var(--lab-bright);
+  font-size: clamp(1rem, 2.5vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+
+.section-heading h2, .win-panel h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.hand-heading {
+  margin-top: 0.7rem;
+}
+
+.bottle-game .clear-rack {
+  margin-left: auto;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+.bottle-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--bottle-count), minmax(0, 1fr));
+  gap: clamp(0.3rem, 1vw, 0.55rem);
+}
+
+.rack {
+  padding: clamp(0.35rem, 1vw, 0.65rem);
+  border: 1px solid var(--lab-line);
+  border-radius: 12px;
+  background: #0a1727;
+}
+
+.bottle-tile {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.25rem;
+  min-height: 81px;
+  padding: 0.65rem 0.15rem 0.25rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 9px;
+  color: var(--text);
+  background: #182b41;
+  cursor: pointer;
+}
+
+.rack .bottle-tile {
+  border-style: dashed;
+  background: #102238;
+}
+
+.bottle-tile:not(:disabled):hover, .bottle-tile[aria-pressed="true"] {
+  border-color: var(--lab-bright);
+  background: #224555;
+}
+
+.bottle-game :is(.btn, .bottle-tile, select):focus-visible {
+  outline: 2px solid var(--lab-bright);
+  outline-offset: 2px;
+}
+
+.bottle-tile:disabled {
+  cursor: default;
+}
+
+.bottle-tile.in-rack {
+  border-style: dashed;
+  background: transparent;
+}
+
+.bottle-tile.in-rack > * {
+  visibility: hidden;
+}
+
+.bottle {
+  position: relative;
+  width: min(100%, 2.25rem);
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--paint);
+  border-radius: 43% 43% 24% 24% / 27% 27% 21% 21%;
+  background: linear-gradient(105deg, #ffffff5c, transparent 42%, #0000002e), var(--paint);
+  box-shadow: inset 0 -4px 0 #00000025;
+  color: var(--lab-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.bottle::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 46%;
+  height: 0.4rem;
+  border: 1px solid var(--paint);
+  border-radius: 3px 3px 0 0;
+  background: var(--paint);
+}
+
+.empty-bottle {
+  --paint: #55728e;
+  background: none;
+  box-shadow: none;
+}
+
+.empty-bottle::before {
+  background: #15273d;
+}
+
+.tile-caption {
+  font-size: 0.75rem;
+  color: var(--lab-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-help, .empty-history {
+  margin: 0.7rem 0 0;
+  color: var(--lab-muted);
+  font-size: 0.88rem;
+}
+
+.play-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.bottle-game .submit {
+  border-color: transparent;
+  background: var(--lab-bright);
+  color: var(--lab-ink);
+  font-weight: 750;
+}
+
+.bottle-game .submit:hover {
+  background: #a6f4f6;
+}
+
+.bottle-game .btn:disabled {
+  background: #192a3e;
+  border-color: var(--lab-line);
+  color: #99abc3;
+  cursor: default;
+  transform: none;
+}
+
+.game-feedback {
+  min-height: 1.5em;
+  color: #c4e5ee;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
+.win-panel {
+  margin-top: 0.8rem;
+  border: 1px solid #3c7771;
+  border-radius: 12px;
+  background: #18383b;
+  padding: 0.85rem;
+}
+
+.win-panel h2 {
+  color: var(--lab-bright);
+}
+
+.win-panel p {
+  margin: 0.35rem 0 0.7rem;
+}
+
+.guess-history {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.guess-history li {
+  border: 1px solid var(--lab-line);
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: #0c1829;
+}
+
+.history-row-title, .history-order {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.history-row-title {
+  justify-content: space-between;
+  color: var(--lab-muted);
+  font-size: 0.82rem;
+  margin-bottom: 0.4rem;
+}
+
+.history-row-title strong {
+  color: var(--lab-bright);
+}
+
+.history-order span {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  min-height: 1.25rem;
+  border-radius: 4px;
+  background: var(--paint);
+  color: var(--lab-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bottle-game [hidden] {
+  display: none;
+}
+
+@media (max-width: 52rem) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 37rem) {
+  .bottle-game .game-shell {
+    width: calc(100% - 1rem - var(--safe-left) - var(--safe-right));
+  }
+
+  .game-settings > div {
+    width: 100%;
+  }
+
+  .mode-picker .btn {
+    flex: 1;
+  }
+
+  .round-settings {
+    justify-content: space-between;
+  }
+
+  .bottle-grid {
+    grid-template-columns: repeat(var(--compact-count), minmax(0, 1fr));
+  }
+}
