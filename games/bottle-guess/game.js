@@ -11,6 +11,7 @@
   ];
   const levels = [3, 4, 5, 6, 7, 8];
   const elements = Object.fromEntries([
+    "open-settings", "settings", "history-panel", "score-badge",
     "free-mode", "challenge-mode", "count-picker", "bottle-count", "stage-label", "restart",
     "timer", "rounds", "last-score", "answer", "rack", "shuffle", "submit",
     "feedback", "win-panel", "win-title", "win-summary", "next", "empty-history", "history",
@@ -121,15 +122,15 @@
     elements["free-mode"].setAttribute("aria-pressed", String(!challenge));
     elements["challenge-mode"].setAttribute("aria-pressed", String(challenge));
     elements["count-picker"].hidden = challenge;
-    elements["stage-label"].hidden = !challenge;
-    elements["stage-label"].textContent = challenge ? `第 ${level + 1} / ${levels.length} 关` : "";
+    elements["stage-label"].textContent = challenge ? `第 ${level + 1} / ${levels.length} 关` : "自由模式";
     elements.restart.textContent = challenge ? "重开闯关" : "开新局";
     elements.rounds.textContent = "0";
-    elements["last-score"].textContent = "—";
+    elements["score-badge"].hidden = true;
+    elements["history-panel"].open = false;
     elements.history.replaceChildren();
     elements["empty-history"].hidden = false;
     elements["win-panel"].hidden = true;
-    elements.feedback.textContent = "摆好顺序后，点击确认摆放。";
+    elements.feedback.textContent = "猜出上排罐子的正确顺序";
     updateBoard();
     updateTimer();
     if (focusRack) round.rackTiles[0].focus();
@@ -275,7 +276,8 @@
     round.attempts++;
     round.selectedSlot = null;
     elements.rounds.textContent = round.attempts;
-    elements["last-score"].textContent = `${correct} / ${round.guess.length}`;
+    elements["last-score"].textContent = correct;
+    elements["score-badge"].hidden = false;
     addHistory(correct);
 
     if (correct === round.guess.length) {
@@ -298,13 +300,21 @@
     if (round.finishedAt !== null) elements.next.focus();
   }
 
+  elements["open-settings"].addEventListener("click", (event) => {
+    event.currentTarget.focus();
+    elements.settings.showModal();
+  });
   elements["free-mode"].addEventListener("click", () => {
     if (mode !== "free") startGame("free");
   });
   elements["challenge-mode"].addEventListener("click", () => {
     if (mode !== "challenge") startGame("challenge");
+    elements.settings.close();
   });
-  elements.restart.addEventListener("click", () => startGame(mode));
+  elements.restart.addEventListener("click", () => {
+    startGame(mode);
+    elements.settings.close();
+  });
   elements.shuffle.addEventListener("click", () => {
     if (drag) return;
     beginTimer();
