@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1524" />
+  <meta name="theme-color" content="#396bbd" />
   <title>猜瓶子位置 · 小游戏中心</title>
   <link rel="stylesheet" href="../../css/style.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body class="bottle-game">
   <main class="game-shell">
     <header class="game-header">
       <a class="btn back-home" href="../../index.html">← 小游戏中心</a>
       <h1>猜瓶子位置</h1>
-      <p>推理不同颜色瓶子的隐藏顺序。每轮只提示放对了几个位置。</p>
+      <p>拖动彩罐，猜出上排隐藏的顺序。</p>
     </header>
 
     <section class="panel game-settings" aria-label="游戏设置">
@@ -38,31 +38,24 @@
     </section>
 
     <div class="game-layout">
-      <section class="panel play-panel" aria-labelledby="rack-title">
+      <section class="play-panel" aria-label="猜瓶子棋盘">
         <div class="round-metrics" aria-label="本局进度">
           <div><span>本局耗时</span><strong id="timer">00:00</strong></div>
           <div><span>已用轮数</span><strong id="rounds">0</strong></div>
           <div><span>上轮放对</span><strong id="last-score">—</strong></div>
         </div>
 
-        <div class="section-heading">
-          <h2 id="rack-title">摆放区</h2>
-          <span id="placement"></span>
+        <div class="cabinet">
+          <div class="shelf mystery-shelf" id="answer" aria-hidden="true"></div>
+          <div class="shelf player-shelf" id="rack" role="group" aria-label="彩罐位置" aria-describedby="play-help"></div>
         </div>
-        <div class="bottle-grid rack" id="rack" role="group" aria-label="瓶子位置"></div>
+        <p class="play-help" id="play-help">把一个彩罐拖到另一个上方即可交换，也可以依次点选两个彩罐。</p>
 
-        <div class="section-heading hand-heading">
-          <h2 id="hand-title">手中的瓶子</h2>
-          <button class="btn clear-rack" id="clear" type="button" disabled>清空摆放</button>
-        </div>
-        <div class="bottle-grid hand" id="hand" role="group" aria-labelledby="hand-title"></div>
-        <p class="play-help">先选瓶子再选位置。点选两个已摆放的瓶子可以互换。</p>
-
+        <p class="game-feedback" id="feedback" role="status"></p>
         <div class="play-actions">
           <button class="btn" id="shuffle" type="button">随机摆放</button>
-          <button class="btn submit" id="submit" type="button" disabled>确认摆放</button>
+          <button class="btn submit" id="submit" type="button">确认摆放</button>
         </div>
-        <p class="game-feedback" id="feedback" role="status"></p>
 
         <section class="win-panel" id="win-panel" aria-labelledby="win-title" hidden>
           <h2 id="win-title">挑战成功</h2>
@@ -81,6 +74,6 @@
       </aside>
     </div>
   </main>
-  <script src="game.js" defer></script>
+  <script src="game.js?v=2" defer></script>
 </body>
 </html>
